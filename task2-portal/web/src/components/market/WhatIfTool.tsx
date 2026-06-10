@@ -131,7 +131,7 @@ export function WhatIfTool() {
             <Card className="overflow-hidden">
               <div className="bg-gradient-to-r from-[var(--primary)] to-[var(--accent)] px-6 py-8 text-white">
                 <p className="text-sm font-medium opacity-90">Predicted price</p>
-                <p className="mt-1 text-4xl font-bold tracking-tight">
+                <p className="mt-1 font-serif text-4xl font-bold tracking-tight">
                   {formatPrice(result.predictedPrice)}
                 </p>
                 <p className="mt-2 flex items-center gap-1 text-sm opacity-90">

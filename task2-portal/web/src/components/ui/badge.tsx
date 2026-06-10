@@ -10,7 +10,7 @@ const badgeVariants = cva(
         default: "border-transparent bg-secondary text-secondary-foreground",
         primary: "border-transparent bg-[var(--accent-soft)] text-[var(--primary-hover)]",
         success: "border-transparent bg-[var(--accent-soft)] text-[var(--primary-hover)]",
-        accent: "border-transparent bg-[var(--accent-soft)] text-[var(--accent)]",
+        accent: "border-transparent bg-[var(--accent-soft)] text-[var(--primary-hover)]",
         warning: "border-transparent bg-amber-100 text-amber-700",
         outline: "border-border bg-transparent text-foreground",
       },
