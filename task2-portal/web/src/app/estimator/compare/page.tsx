@@ -16,7 +16,7 @@ import { FEATURES } from "@/lib/features";
 import { formatPrice } from "@/lib/format";
 import { Card, CardHeader } from "@/components/ui";
 
-const COLORS = ["#4f46e5", "#0ea5e9", "#16a34a", "#f59e0b"];
+const COLORS = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)"];
 
 export default function ComparePage() {
   const { records, selectedIds } = useEstimateHistory();
@@ -74,7 +74,7 @@ export default function ComparePage() {
                   ))}
                 </tr>
               ))}
-              <tr className="bg-slate-50 font-semibold">
+              <tr className="bg-secondary font-semibold">
                 <th scope="row" className="px-4 py-2 text-left">Estimated price</th>
                 {selected.map((r) => (
                   <td key={r.id} className="px-4 py-2 text-right text-[var(--primary)]">
@@ -100,7 +100,7 @@ export default function ComparePage() {
               />
               <Tooltip formatter={(v) => formatPrice(Number(v))} />
               <Legend />
-              <Bar dataKey="price" name="Estimated price" radius={[4, 4, 0, 0]} fill="#4f46e5" />
+              <Bar dataKey="price" name="Estimated price" radius={[4, 4, 0, 0]} fill="var(--chart-1)" />
             </BarChart>
           </ResponsiveContainer>
         </div>
