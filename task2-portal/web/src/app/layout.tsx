@@ -32,7 +32,7 @@ export default function RootLayout({
         <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
           {children}
         </main>
-        <footer className="border-t border-[var(--border)] py-6 text-center text-sm text-[var(--muted)]">
+        <footer className="border-t border-border py-6 text-center text-sm text-muted-foreground">
           Housing Price Portal · Next.js App Router · Python + Java backends
         </footer>
       </body>

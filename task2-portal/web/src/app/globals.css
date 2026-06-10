@@ -1,35 +1,102 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-/* ---------------------------------------------------------------------------
-   Shared design tokens — one cohesive theme across both applications.
---------------------------------------------------------------------------- */
+/* ===========================================================================
+   Design system — shadcn/ui-style tokens, "clean modern SaaS" light theme.
+   One cohesive look across both applications (Estimator + Market Analysis).
+
+   Two token sets live here on purpose:
+   1. shadcn semantic tokens (--background, --card, --primary, --muted-foreground …)
+      mapped to Tailwind utilities via @theme inline -> bg-card, text-muted-foreground.
+   2. Legacy aliases (--foreground, --primary, --accent, --border, --muted) kept so
+      existing chart/markup references (text-[var(--primary)]) keep working.
+   =========================================================================== */
 :root {
-  --background: #f8fafc;       /* slate-50  */
-  --surface: #ffffff;
-  --foreground: #0f172a;       /* slate-900 */
-  --muted: #64748b;            /* slate-500 */
-  --border: #e2e8f0;           /* slate-200 */
-  --primary: #4f46e5;          /* indigo-600 */
-  --primary-hover: #4338ca;    /* indigo-700 */
+  --radius: 0.65rem;
+
+  /* Surfaces & text */
+  --background: #f6f7f9;          /* page background — soft off-white */
+  --foreground: #0f172a;          /* slate-900 */
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+
+  /* Brand */
+  --primary: #4f46e5;             /* indigo-600 */
+  --primary-hover: #4338ca;       /* indigo-700 */
   --primary-foreground: #ffffff;
-  --accent: #0ea5e9;           /* sky-500 */
+
+  /* Neutrals */
+  --secondary: #f1f5f9;           /* slate-100 surface */
+  --secondary-foreground: #0f172a;
+  --muted: #64748b;               /* slate-500 — legacy text alias (text-[var(--muted)]) */
+  --muted-foreground: #64748b;    /* slate-500 text */
+  --accent: #0ea5e9;              /* sky-500 — chart/secondary accent */
+  --accent-soft: #eef2ff;         /* indigo-50 — active nav / soft chips */
+  --accent-foreground: #0f172a;
+
+  /* Status */
   --success: #16a34a;
-  --danger: #dc2626;
-  --ring: #6366f1;
+  --success-foreground: #ffffff;
+  --warning: #f59e0b;
+  --destructive: #dc2626;
+  --danger: #dc2626;              /* legacy alias */
+  --destructive-foreground: #ffffff;
+
+  /* Lines & focus */
+  --border: #e5e7eb;              /* gray-200 */
+  --input: #e5e7eb;
+  --ring: #6366f1;                /* indigo-500 */
+
+  /* Chart palette */
+  --chart-1: #4f46e5;
+  --chart-2: #0ea5e9;
+  --chart-3: #16a34a;
+  --chart-4: #f59e0b;
+  --chart-5: #8b5cf6;
 }
 
+/* Map tokens to Tailwind v4 utilities (bg-card, text-muted-foreground, border-border, …) */
 @theme inline {
   --color-background: var(--background);
-  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
-  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-foreground: var(--accent-foreground);
   --color-success: var(--success);
-  --color-danger: var(--danger);
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --color-success-foreground: var(--success-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+* {
+  border-color: var(--border);
 }
 
 body {
@@ -37,6 +104,7 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 /* Accessible focus ring for keyboard users */
@@ -45,31 +113,57 @@ body {
   outline-offset: 2px;
 }
 
-/* Shared form-control styling used across both apps' inputs and selects */
+/* Subtle, professional scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* Shared form-control styling used across both apps' inputs and selects.
+   Restyled to match shadcn's input look so existing `.field` markup upgrades for free. */
 .field {
   width: 100%;
   min-width: 7rem;
-  border-radius: 0.5rem;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  padding: 0.5rem 0.75rem;
+  height: 2.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--input);
+  background: var(--card);
+  padding: 0 0.75rem;
   font-size: 0.875rem;
+  line-height: 1.25rem;
   color: var(--foreground);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.field::placeholder {
+  color: var(--muted-foreground);
 }
 .field:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 1px;
-  border-color: var(--primary);
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 35%, transparent);
+}
+
+/* Soft elevation helper for hero/cards */
+.shadow-card {
+  box-shadow:
+    0 1px 2px 0 rgb(15 23 42 / 0.04),
+    0 1px 3px 0 rgb(15 23 42 / 0.06);
+}
+.shadow-card-lg {
+  box-shadow:
+    0 4px 6px -1px rgb(15 23 42 / 0.06),
+    0 2px 4px -2px rgb(15 23 42 / 0.06);
 }
 
 /* Smooth page/state transitions */
 @media (prefers-reduced-motion: no-preference) {
   .fade-in {
-    animation: fadeIn 0.25s ease-out both;
+    animation: fadeIn 0.3s ease-out both;
   }
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(4px); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }

@@ -1,6 +1,13 @@
 import Link from "next/link";
-import { Calculator, BarChart3, ArrowRight } from "lucide-react";
-import { Card } from "@/components/ui";
+import {
+  Calculator,
+  BarChart3,
+  ArrowRight,
+  Sparkles,
+  Boxes,
+  Cpu,
+} from "lucide-react";
+import { Card, Badge } from "@/components/ui";
 
 const apps = [
   {
@@ -23,54 +30,107 @@ const apps = [
   },
 ];
 
+const highlights = [
+  { icon: Cpu, label: "One shared ML model", value: "Both apps · same predictions" },
+  { icon: Boxes, label: "Independent backends", value: "Python + Java microservices" },
+  { icon: Sparkles, label: "Modern frontend", value: "Next.js App Router · RSC" },
+];
+
 export default function Home() {
   return (
-    <div className="fade-in space-y-10">
-      <section className="space-y-3">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          Housing Price Portal
-        </h1>
-        <p className="max-w-2xl text-[var(--muted)]">
-          One Next.js portal hosting two independent applications with different
-          backends — both powered by the same housing-price ML model.
-        </p>
+    <div className="fade-in space-y-12">
+      {/* Hero */}
+      <section className="relative overflow-hidden rounded-2xl border border-border bg-card px-6 py-12 shadow-card sm:px-10 sm:py-16">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-[var(--accent-soft)] blur-3xl"
+        />
+        <div className="relative max-w-2xl space-y-5">
+          <Badge tone="primary">
+            <Sparkles size={13} aria-hidden /> ML-powered housing portal
+          </Badge>
+          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+            Price any property,{" "}
+            <span className="text-primary">analyze the whole market</span>.
+          </h1>
+          <p className="max-w-xl text-lg text-muted-foreground">
+            One Next.js portal hosting two independent applications with different
+            backends — both powered by the same housing-price machine-learning model.
+          </p>
+          <div className="flex flex-wrap gap-3 pt-1">
+            <Link
+              href="/estimator"
+              className="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground shadow-card transition-colors hover:bg-[var(--primary-hover)]"
+            >
+              Try the Estimator <ArrowRight size={16} aria-hidden />
+            </Link>
+            <Link
+              href="/market"
+              className="inline-flex h-11 items-center gap-2 rounded-md border border-border bg-card px-6 text-sm font-medium text-foreground shadow-card transition-colors hover:bg-secondary"
+            >
+              Explore the Market
+            </Link>
+          </div>
+        </div>
       </section>
 
-      <section className="grid gap-6 md:grid-cols-2">
-        {apps.map(({ href, title, backend, icon: Icon, description, points }) => (
-          <Link key={href} href={href} className="group">
-            <Card className="h-full p-6 transition-shadow hover:shadow-md">
-              <div className="flex items-center gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-lg bg-indigo-50 text-[var(--primary)]">
-                  <Icon size={22} aria-hidden />
-                </span>
-                <div>
-                  <h2 className="text-lg font-semibold">{title}</h2>
-                  <p className="text-xs font-medium uppercase tracking-wide text-[var(--muted)]">
-                    {backend}
-                  </p>
-                </div>
-              </div>
-              <p className="mt-4 text-sm text-[var(--muted)]">{description}</p>
-              <ul className="mt-4 space-y-1 text-sm">
-                {points.map((p) => (
-                  <li key={p} className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-              <span className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-[var(--primary)]">
-                Open app
-                <ArrowRight
-                  size={16}
-                  className="transition-transform group-hover:translate-x-0.5"
-                  aria-hidden
-                />
-              </span>
-            </Card>
-          </Link>
+      {/* Highlights strip */}
+      <section className="grid gap-4 sm:grid-cols-3">
+        {highlights.map(({ icon: Icon, label, value }) => (
+          <Card key={label} className="flex items-center gap-3 p-4">
+            <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-[var(--accent-soft)] text-primary">
+              <Icon size={20} aria-hidden />
+            </span>
+            <div>
+              <p className="text-sm font-semibold">{label}</p>
+              <p className="text-xs text-muted-foreground">{value}</p>
+            </div>
+          </Card>
         ))}
+      </section>
+
+      {/* App cards */}
+      <section className="space-y-5">
+        <div className="flex items-end justify-between">
+          <h2 className="text-xl font-semibold tracking-tight">Applications</h2>
+          <p className="text-sm text-muted-foreground">Two apps, one model</p>
+        </div>
+        <div className="grid gap-6 md:grid-cols-2">
+          {apps.map(({ href, title, backend, icon: Icon, description, points }) => (
+            <Link key={href} href={href} className="group">
+              <Card className="flex h-full flex-col p-6 transition-all hover:-translate-y-0.5 hover:shadow-card-lg">
+                <div className="flex items-center gap-3">
+                  <span className="grid size-12 place-items-center rounded-xl bg-[var(--accent-soft)] text-primary transition-transform group-hover:scale-105">
+                    <Icon size={24} aria-hidden />
+                  </span>
+                  <div>
+                    <h3 className="text-lg font-semibold">{title}</h3>
+                    <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                      {backend}
+                    </p>
+                  </div>
+                </div>
+                <p className="mt-4 text-sm text-muted-foreground">{description}</p>
+                <ul className="mt-4 space-y-2 text-sm">
+                  {points.map((p) => (
+                    <li key={p} className="flex items-center gap-2">
+                      <span className="size-1.5 rounded-full bg-accent" />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+                <span className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-primary">
+                  Open app
+                  <ArrowRight
+                    size={16}
+                    className="transition-transform group-hover:translate-x-1"
+                    aria-hidden
+                  />
+                </span>
+              </Card>
+            </Link>
+          ))}
+        </div>
       </section>
     </div>
   );
