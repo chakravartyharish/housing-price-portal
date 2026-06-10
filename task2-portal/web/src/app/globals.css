@@ -14,47 +14,47 @@
 :root {
   --radius: 0.65rem;
 
-  /* Surfaces & text */
-  --background: #f6f7f9;          /* page background — soft off-white */
-  --foreground: #0f172a;          /* slate-900 */
+  /* Surfaces & text — warm paper */
+  --background: #faf8f3;          /* warm paper */
+  --foreground: #1a2420;          /* warm near-black ink */
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #1a2420;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
+  --popover-foreground: #1a2420;
 
-  /* Brand */
-  --primary: #4f46e5;             /* indigo-600 */
-  --primary-hover: #4338ca;       /* indigo-700 */
+  /* Brand — emerald + teal */
+  --primary: #0f7a5a;             /* emerald */
+  --primary-hover: #0b5e45;       /* deep emerald */
   --primary-foreground: #ffffff;
 
   /* Neutrals */
-  --secondary: #f1f5f9;           /* slate-100 surface */
-  --secondary-foreground: #0f172a;
-  --muted: #64748b;               /* slate-500 — legacy text alias (text-[var(--muted)]) */
-  --muted-foreground: #64748b;    /* slate-500 text */
-  --accent: #0ea5e9;              /* sky-500 — chart/secondary accent */
-  --accent-soft: #eef2ff;         /* indigo-50 — active nav / soft chips */
-  --accent-foreground: #0f172a;
+  --secondary: #f3f1ea;           /* warm neutral surface */
+  --secondary-foreground: #1a2420;
+  --muted: #5b6b63;               /* warm slate-green (legacy text alias) */
+  --muted-foreground: #5b6b63;
+  --accent: #0ea5a0;              /* teal — gradient partner + chart accent */
+  --accent-soft: #e7f5ef;         /* mint — active nav / soft chips */
+  --accent-foreground: #1a2420;
 
   /* Status */
-  --success: #16a34a;
+  --success: #0f7a5a;
   --success-foreground: #ffffff;
-  --warning: #f59e0b;
-  --destructive: #dc2626;
-  --danger: #dc2626;              /* legacy alias */
+  --warning: #d97706;             /* amber */
+  --destructive: #c2410c;         /* warm terracotta-red */
+  --danger: #c2410c;              /* legacy alias */
   --destructive-foreground: #ffffff;
 
   /* Lines & focus */
-  --border: #e5e7eb;              /* gray-200 */
-  --input: #e5e7eb;
-  --ring: #6366f1;                /* indigo-500 */
+  --border: #e7e3da;              /* hairline warm border */
+  --input: #e7e3da;
+  --ring: #0ea5a0;                /* teal focus ring */
 
-  /* Chart palette */
-  --chart-1: #4f46e5;
-  --chart-2: #0ea5e9;
-  --chart-3: #16a34a;
-  --chart-4: #f59e0b;
-  --chart-5: #8b5cf6;
+  /* Chart palette — emerald/teal lead */
+  --chart-1: #0f7a5a;
+  --chart-2: #0ea5a0;
+  --chart-3: #2563eb;
+  --chart-4: #d97706;
+  --chart-5: #7c3aed;
 }
 
 /* Map tokens to Tailwind v4 utilities (bg-card, text-muted-foreground, border-border, …) */
@@ -88,6 +88,7 @@
   --color-chart-5: var(--chart-5);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -100,7 +101,11 @@
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(900px 380px at 88% -6%, rgb(14 165 160 / 0.08), transparent 60%),
+    radial-gradient(720px 320px at 2% 2%, rgb(15 122 90 / 0.06), transparent 55%),
+    var(--background);
+  background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -147,13 +152,13 @@ body {
 /* Soft elevation helper for hero/cards */
 .shadow-card {
   box-shadow:
-    0 1px 2px 0 rgb(15 23 42 / 0.04),
-    0 1px 3px 0 rgb(15 23 42 / 0.06);
+    0 1px 2px 0 rgb(26 36 32 / 0.04),
+    0 8px 24px -12px rgb(26 36 32 / 0.12);
 }
 .shadow-card-lg {
   box-shadow:
-    0 4px 6px -1px rgb(15 23 42 / 0.06),
-    0 2px 4px -2px rgb(15 23 42 / 0.06);
+    0 2px 4px 0 rgb(26 36 32 / 0.05),
+    0 16px 40px -16px rgb(26 36 32 / 0.18);
 }
 
 /* Smooth page/state transitions */
