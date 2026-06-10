@@ -1,0 +1,23 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: market-analysis
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=10m
+
+# Base URL of the Task 1 ML API. Overridable via the ML_API_URL env var.
+ml:
+  api:
+    url: ${ML_API_URL:http://localhost:8000}
+
+# Allow the Next.js portal origin during local dev.
+cors:
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+
+logging:
+  level:
+    com.portal.market: INFO

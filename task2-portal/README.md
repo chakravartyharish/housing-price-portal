@@ -6,9 +6,45 @@ backends, both talking to the Task 1 ML container.
 - **App 1 — Property Value Estimator** → Python (FastAPI) backend
 - **App 2 — Property Market Analysis** → Java (Spring Boot 3.4.4) backend
 
-This document is a complete, build-ready plan: architecture, folder layout, API
-contracts, component breakdown, and an ordered execution checklist. Task 1 is
-already built and is the shared dependency for everything below.
+This document started as the build plan and now also documents the finished
+implementation. Task 1 is the shared dependency for everything below.
+
+---
+
+## ✅ Status — built & verified end-to-end
+
+All four services run together with a single `docker compose up --build` from the
+repo root and were verified end-to-end (browser → Next.js SSR → backend → ML model):
+
+| Service | Tech | Port | Role |
+|---|---|---|---|
+| `ml-api` | Python · FastAPI | 8000 | Task 1 ML model (`/predict`, `/model-info`) |
+| `app1-backend` | Python · FastAPI | 8001 | Estimator BFF → ML API |
+| `app2-backend` | Java 21 · Spring Boot 3.4.4 | 8080 | Market analysis: cached stats + what-if |
+| `web` | Next.js 16 · App Router | 3000 | Portal hosting both apps |
+
+**Run it**
+
+```bash
+docker compose up --build      # from the repo root, then open http://localhost:3000
+```
+
+**Portal routes**
+
+- `/` — landing / app switcher
+- `/estimator`, `/estimator/history`, `/estimator/compare` — App 1
+- `/market`, `/market/properties`, `/market/what-if` — App 2
+
+**App 2 API (Java)** — `GET /api/market/stats` (cached, Caffeine), `GET /api/market/properties`
+(server-side filter + sort), `POST /api/market/what-if` (→ ML model), `GET /api/market/export`
+(CSV), `GET /health`. Validation failures return RFC-7807 problem responses; an
+unreachable model returns `502`.
+
+> Implementation notes: the data-driven RSC pages use `export const dynamic =
+> "force-dynamic"` so they render against the live backend at request time rather
+> than being prerendered at Docker-build time (when no backend is reachable).
+> `NEXT_PUBLIC_*` URLs are baked in for browser fetches; `APP*_API_URL` internal
+> hostnames are used for server-side fetches inside the compose network.
 
 ---
 
@@ -209,5 +245,3 @@ NEXT_PUBLIC_APP2_URL=http://localhost:8080
   boundaries, smooth transitions, cohesive design system.
 - Both apps **integrate with the Task 1 ML container** — App 1 for single/batch
   estimates, App 2 for what-if analysis — with **caching** on the Java side.
-```
-```

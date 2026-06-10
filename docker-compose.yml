@@ -1,8 +1,16 @@
 # Local orchestration for the Housing Price Portal.
 #
-# Today this brings up the Task 1 ML API. The Task 2 services (Python BFF,
-# Java Spring Boot, Next.js) are included as commented-out stubs so the stack
-# grows into a single `docker compose up` as Task 2 is built.
+# Brings up the whole stack with one command:
+#   docker compose up --build
+#
+# Service map:
+#   ml-api        Task 1  – FastAPI ML model            :8000
+#   app1-backend  Task 2  – Python FastAPI BFF          :8001
+#   app2-backend  Task 2  – Java Spring Boot market API  :8080
+#   web           Task 2  – Next.js portal              :3000
+#
+# Inside the compose network services reach each other by name (e.g.
+# http://ml-api:8000); the browser uses the published localhost ports.
 
 services:
   ml-api:
@@ -18,31 +26,45 @@ services:
       retries: 3
       start_period: 10s
 
-  # ---- Task 2 services (build these next) -------------------------------
-  # app1-backend:                 # Python FastAPI BFF for the Estimator
-  #   build: ./task2-portal/app1-backend
-  #   ports: ["8001:8001"]
-  #   environment:
-  #     - ML_API_URL=http://ml-api:8000
-  #   depends_on:
-  #     ml-api:
-  #       condition: service_healthy
-  #
-  # app2-backend:                 # Java 21 + Spring Boot 3.4.4 market analysis
-  #   build: ./task2-portal/app2-backend
-  #   ports: ["8080:8080"]
-  #   environment:
-  #     - ML_API_URL=http://ml-api:8000
-  #   depends_on:
-  #     ml-api:
-  #       condition: service_healthy
-  #
-  # web:                          # Next.js portal
-  #   build: ./task2-portal/web
-  #   ports: ["3000:3000"]
-  #   environment:
-  #     - NEXT_PUBLIC_APP1_URL=http://localhost:8001
-  #     - NEXT_PUBLIC_APP2_URL=http://localhost:8080
-  #   depends_on:
-  #     - app1-backend
-  #     - app2-backend
+  app1-backend:                 # Python FastAPI BFF for the Estimator
+    build: ./task2-portal/app1-backend
+    image: portal-app1-backend:latest
+    container_name: portal-app1-backend
+    ports:
+      - "8001:8001"
+    environment:
+      - ML_API_URL=http://ml-api:8000
+    depends_on:
+      ml-api:
+        condition: service_healthy
+
+  app2-backend:                 # Java 21 + Spring Boot 3.4.4 market analysis
+    build: ./task2-portal/app2-backend
+    image: portal-app2-backend:latest
+    container_name: portal-app2-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - ML_API_URL=http://ml-api:8000
+      - CORS_ALLOWED_ORIGINS=http://localhost:3000
+    depends_on:
+      ml-api:
+        condition: service_healthy
+
+  web:                          # Next.js portal
+    build:
+      context: ./task2-portal/web
+      args:
+        - NEXT_PUBLIC_APP1_URL=http://localhost:8001
+        - NEXT_PUBLIC_APP2_URL=http://localhost:8080
+    image: portal-web:latest
+    container_name: portal-web
+    ports:
+      - "3000:3000"
+    environment:
+      # RSC/server-side fetches use the internal service hostnames.
+      - APP1_API_URL=http://app1-backend:8001
+      - APP2_API_URL=http://app2-backend:8080
+    depends_on:
+      - app1-backend
+      - app2-backend
