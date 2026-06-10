@@ -182,7 +182,7 @@ export function PropertiesExplorer({
             </thead>
             <tbody>
               {data.map((p) => (
-                <tr key={p.id} className="border-b border-[var(--border)] last:border-0 hover:bg-slate-50">
+                <tr key={p.id} className="border-b border-[var(--border)] last:border-0 hover:bg-[var(--secondary)]">
                   <td className="px-4 py-2 text-left text-[var(--muted)] tabular-nums">{p.id}</td>
                   {COLUMNS.map((c) => (
                     <td
