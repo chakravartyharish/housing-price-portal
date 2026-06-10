@@ -49,9 +49,12 @@ export default function Home() {
           <Badge tone="primary">
             <Sparkles size={13} aria-hidden /> ML-powered housing portal
           </Badge>
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+          <h1 className="font-serif text-4xl font-bold tracking-tight sm:text-5xl">
             Price any property,{" "}
-            <span className="text-primary">analyze the whole market</span>.
+            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+              analyze the whole market
+            </span>
+            .
           </h1>
           <p className="max-w-xl text-lg text-muted-foreground">
             One Next.js portal hosting two independent applications with different
@@ -60,13 +63,13 @@ export default function Home() {
           <div className="flex flex-wrap gap-3 pt-1">
             <Link
               href="/estimator"
-              className="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground shadow-card transition-colors hover:bg-[var(--primary-hover)]"
+              className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-br from-primary to-[var(--primary-hover)] px-6 text-sm font-medium text-primary-foreground shadow-[0_6px_16px_-4px_rgb(15_122_90_/_0.45)] transition hover:brightness-105"
             >
               Try the Estimator <ArrowRight size={16} aria-hidden />
             </Link>
             <Link
               href="/market"
-              className="inline-flex h-11 items-center gap-2 rounded-md border border-border bg-card px-6 text-sm font-medium text-foreground shadow-card transition-colors hover:bg-secondary"
+              className="inline-flex h-11 items-center gap-2 rounded-xl border border-border bg-card px-6 text-sm font-medium text-foreground shadow-card transition-colors hover:bg-secondary"
             >
               Explore the Market
             </Link>
@@ -92,7 +95,7 @@ export default function Home() {
       {/* App cards */}
       <section className="space-y-5">
         <div className="flex items-end justify-between">
-          <h2 className="text-xl font-semibold tracking-tight">Applications</h2>
+          <h2 className="font-serif text-2xl font-semibold tracking-tight">Applications</h2>
           <p className="text-sm text-muted-foreground">Two apps, one model</p>
         </div>
         <div className="grid gap-6 md:grid-cols-2">
@@ -104,7 +107,7 @@ export default function Home() {
                     <Icon size={24} aria-hidden />
                   </span>
                   <div>
-                    <h3 className="text-lg font-semibold">{title}</h3>
+                    <h3 className="font-serif text-lg font-semibold">{title}</h3>
                     <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                       {backend}
                     </p>

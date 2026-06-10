@@ -15,7 +15,7 @@ export function AppNav() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-card/80 backdrop-blur supports-[backdrop-filter]:bg-card/70">
+    <header className="sticky top-0 z-40 border-b border-border bg-[var(--background)]/70 backdrop-blur-md supports-[backdrop-filter]:bg-[var(--background)]/60">
       <nav
         aria-label="Primary"
         className="mx-auto flex h-16 max-w-6xl items-center gap-1 px-4"
@@ -24,7 +24,7 @@ export function AppNav() {
           href="/"
           className="mr-5 flex items-center gap-2.5 font-semibold tracking-tight"
         >
-          <span className="grid size-9 place-items-center rounded-lg bg-primary text-primary-foreground shadow-card">
+          <span className="grid size-9 place-items-center rounded-lg bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-card">
             <Home size={17} aria-hidden />
           </span>
           <span className="hidden sm:inline">Housing Portal</span>
@@ -41,7 +41,7 @@ export function AppNav() {
                 className={cn(
                   "inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                   active
-                    ? "bg-[var(--accent-soft)] text-primary"
+                    ? "bg-[var(--accent-soft)] text-[var(--primary-hover)]"
                     : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                 )}
               >
