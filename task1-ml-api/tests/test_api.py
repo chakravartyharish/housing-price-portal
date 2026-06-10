@@ -39,10 +39,12 @@ def test_model_info(client):
     r = client.get("/model-info")
     assert r.status_code == 200
     body = r.json()
-    assert body["model_type"] == "LinearRegression"
+    assert body["model_type"] in ("LinearRegression", "Ridge")
     assert len(body["coefficients"]) == 7
     assert "test_split" in body["metrics"]
     assert body["metrics"]["test_split"]["r2"] > 0.8
+    # model selection metadata is surfaced for the portal/UI
+    assert body["metadata"]["model_choice"] in ("linear", "ridge")
 
 
 def test_predict_single(client):

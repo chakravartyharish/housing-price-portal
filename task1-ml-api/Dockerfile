@@ -18,7 +18,12 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy source + data and train the model so the artifact is baked into the image.
 COPY app ./app
 COPY data ./data
-RUN python -m app.train
+
+# Model is configurable at build time:
+#   docker build --build-arg MODEL_TYPE=ridge --build-arg RIDGE_ALPHA=10 -t housing-price-api .
+ARG MODEL_TYPE=linear
+ARG RIDGE_ALPHA=10
+RUN python -m app.train --model "${MODEL_TYPE}" --alpha "${RIDGE_ALPHA}"
 
 # ---------------------------------------------------------------------------
 FROM python:3.12-slim AS runtime

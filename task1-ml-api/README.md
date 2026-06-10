@@ -32,22 +32,39 @@ The `/predict` endpoint accepts three equivalent request shapes:
 `square_footage`, `bedrooms`, `bathrooms`, `year_built`, `lot_size`,
 `distance_to_city_center`, `school_rating` → predicts `price` (USD).
 
-## The model
+## The model (configurable: Linear or Ridge)
 
-A scikit-learn `Pipeline` of `StandardScaler → LinearRegression`, trained on the
+A scikit-learn `Pipeline` of `StandardScaler → <regressor>`, trained on the
 provided 50-row dataset. Scaling keeps the optimisation well-conditioned; the
 reported coefficients are transformed back into the **original feature space**
 so they read as "dollars per unit of feature" and remain interpretable.
 
+The regressor is **selectable** via env var or CLI flag:
+
+| `MODEL_TYPE` | Estimator          | Notes                                            |
+|--------------|--------------------|--------------------------------------------------|
+| `linear` (default) | `LinearRegression` | Best raw fit; coefficients can flip sign under collinearity. |
+| `ridge`      | `Ridge(alpha=…)`   | L2-regularised; **stable, sensible coefficient signs**. |
+
+```bash
+# choose at train time
+python -m app.train                       # linear (default)
+python -m app.train --model ridge --alpha 10
+# or via environment variables
+MODEL_TYPE=ridge RIDGE_ALPHA=10 python -m app.train
+```
+
 Performance on this dataset (held-out 20% test split + 5-fold CV):
 
-- Test R² ≈ **0.98**, MAE ≈ **$7.9k**, RMSE ≈ **$10.3k**
-- Cross-validated R² ≈ **0.98** (std ≈ 0.009)
+- **Linear**: Test R² ≈ **0.98**, MAE ≈ **$7.9k**, RMSE ≈ **$10.3k**
+- **Ridge (α=10)**: Test R² ≈ **0.97** — slightly lower, but coefficients become
+  sensible (e.g. `square_footage`, `bedrooms`, `bathrooms` all positive).
 
-> Note: on this small synthetic dataset the features are highly collinear, so a
-> couple of individual coefficients flip sign (a well-known artefact of OLS
-> under multicollinearity). Overall fit and predictions are strong. Ridge
-> regression would stabilise the coefficients if that interpretability matters.
+> Why both? On this small synthetic dataset the features are highly collinear, so
+> plain OLS flips a couple of coefficient signs (a well-known multicollinearity
+> artefact). Ridge trades a sliver of R² for interpretable, stable coefficients.
+> Pick whichever the demo calls for — the API surfaces the active model and
+> `alpha` in `/model-info` → `metadata`.
 
 ## Run locally (without Docker)
 
@@ -74,6 +91,10 @@ pytest -v
 cd task1-ml-api
 docker build -t housing-price-api:latest .
 docker run -p 8000:8000 housing-price-api:latest
+
+# build a Ridge-powered image instead:
+docker build --build-arg MODEL_TYPE=ridge --build-arg RIDGE_ALPHA=10 \
+  -t housing-price-api:ridge .
 ```
 
 The model is trained **during the image build** (multi-stage) so the container

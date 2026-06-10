@@ -5,7 +5,18 @@ Pydantic request models, and the model-info endpoint can never drift apart.
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
+
+# ---------------------------------------------------------------------------
+# Model selection (configurable via environment variables or CLI flags)
+# ---------------------------------------------------------------------------
+# MODEL_TYPE: "linear" (plain OLS) or "ridge" (L2-regularised). Ridge stabilises
+# coefficients when features are collinear, which they are in this dataset.
+# RIDGE_ALPHA: regularisation strength for Ridge (ignored for linear).
+SUPPORTED_MODELS: tuple[str, ...] = ("linear", "ridge")
+DEFAULT_MODEL_TYPE: str = os.getenv("MODEL_TYPE", "linear").lower()
+DEFAULT_RIDGE_ALPHA: float = float(os.getenv("RIDGE_ALPHA", "10.0"))
 
 # ---------------------------------------------------------------------------
 # Paths
