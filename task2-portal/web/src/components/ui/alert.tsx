@@ -9,7 +9,7 @@ const alertVariants = cva(
       tone: {
         danger: "border-red-200 bg-red-50 text-red-800",
         destructive: "border-red-200 bg-red-50 text-red-800",
-        info: "border-sky-200 bg-sky-50 text-sky-800",
+        info: "border-[color-mix(in_srgb,var(--accent)_30%,white)] bg-[var(--accent-soft)] text-[var(--primary-hover)]",
         success: "border-green-200 bg-green-50 text-green-800",
         warning: "border-amber-200 bg-amber-50 text-amber-800",
       },

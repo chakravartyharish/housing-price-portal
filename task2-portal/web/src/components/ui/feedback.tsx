@@ -49,7 +49,7 @@ export function StatCard({
           </span>
         )}
       </div>
-      <p className="mt-2 text-2xl font-semibold tracking-tight tabular-nums">
+      <p className="mt-2 font-serif text-2xl font-semibold tracking-tight tabular-nums">
         {value}
       </p>
       {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
