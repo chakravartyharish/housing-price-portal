@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Trained model artifacts are rebuilt by `python -m app.train` and during the
+# Docker build, so they don't need to live in git. Comment these out if you
+# prefer to commit the artifact.
+task1-ml-api/models/*.joblib
+task1-ml-api/models/*.json
+
+# Node / Next.js (Task 2)
+node_modules/
+.next/
+out/
+.env*.local
+npm-debug.log*
+yarn-error.log*
+
+# Java / Spring Boot (Task 2)
+target/
+*.class
+.gradle/
+build/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,48 @@
+# Local orchestration for the Housing Price Portal.
+#
+# Today this brings up the Task 1 ML API. The Task 2 services (Python BFF,
+# Java Spring Boot, Next.js) are included as commented-out stubs so the stack
+# grows into a single `docker compose up` as Task 2 is built.
+
+services:
+  ml-api:
+    build: ./task1-ml-api
+    image: housing-price-api:latest
+    container_name: housing-ml-api
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health').status==200 else 1)"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+  # ---- Task 2 services (build these next) -------------------------------
+  # app1-backend:                 # Python FastAPI BFF for the Estimator
+  #   build: ./task2-portal/app1-backend
+  #   ports: ["8001:8001"]
+  #   environment:
+  #     - ML_API_URL=http://ml-api:8000
+  #   depends_on:
+  #     ml-api:
+  #       condition: service_healthy
+  #
+  # app2-backend:                 # Java 21 + Spring Boot 3.4.4 market analysis
+  #   build: ./task2-portal/app2-backend
+  #   ports: ["8080:8080"]
+  #   environment:
+  #     - ML_API_URL=http://ml-api:8000
+  #   depends_on:
+  #     ml-api:
+  #       condition: service_healthy
+  #
+  # web:                          # Next.js portal
+  #   build: ./task2-portal/web
+  #   ports: ["3000:3000"]
+  #   environment:
+  #     - NEXT_PUBLIC_APP1_URL=http://localhost:8001
+  #     - NEXT_PUBLIC_APP2_URL=http://localhost:8080
+  #   depends_on:
+  #     - app1-backend
+  #     - app2-backend
