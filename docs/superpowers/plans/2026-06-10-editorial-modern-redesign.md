@@ -204,8 +204,9 @@ const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin"],
   axes: ["opsz"],
-  weight: ["400", "500", "600", "700"],
 });
+// Note: Fraunces is a variable font — do NOT add a `weight` array; Next.js
+// rejects `axes` + `weight` together. The variable weight axis covers 400–700.
 ```
 
 - [ ] **Step 2: Apply the font variable to `<html>`**
