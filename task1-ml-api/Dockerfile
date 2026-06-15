@@ -21,7 +21,7 @@ COPY data ./data
 
 # Model is configurable at build time:
 #   docker build --build-arg MODEL_TYPE=ridge --build-arg RIDGE_ALPHA=10 -t housing-price-api .
-ARG MODEL_TYPE=linear
+ARG MODEL_TYPE=ridge
 ARG RIDGE_ALPHA=10
 RUN python -m app.train --model "${MODEL_TYPE}" --alpha "${RIDGE_ALPHA}"
 

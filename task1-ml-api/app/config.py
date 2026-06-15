@@ -15,7 +15,7 @@ from pathlib import Path
 # coefficients when features are collinear, which they are in this dataset.
 # RIDGE_ALPHA: regularisation strength for Ridge (ignored for linear).
 SUPPORTED_MODELS: tuple[str, ...] = ("linear", "ridge")
-DEFAULT_MODEL_TYPE: str = os.getenv("MODEL_TYPE", "linear").lower()
+DEFAULT_MODEL_TYPE: str = os.getenv("MODEL_TYPE", "ridge").lower()
 DEFAULT_RIDGE_ALPHA: float = float(os.getenv("RIDGE_ALPHA", "10.0"))
 
 # ---------------------------------------------------------------------------
