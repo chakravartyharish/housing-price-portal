@@ -26,7 +26,7 @@ export function MarketTabs() {
             className={`-mb-px border-b-2 px-3 py-2 text-sm font-medium transition-colors ${
               active
                 ? "border-[var(--primary)] text-[var(--primary)]"
-                : "border-transparent text-slate-600 hover:border-slate-300 hover:text-[var(--foreground)]"
+                : "border-transparent text-[var(--muted-foreground)] hover:border-[var(--border)] hover:text-[var(--foreground)]"
             }`}
           >
             {t.label}

@@ -1,42 +1,115 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-/* ---------------------------------------------------------------------------
-   Shared design tokens — one cohesive theme across both applications.
---------------------------------------------------------------------------- */
+/* ===========================================================================
+   Design system — shadcn/ui-style tokens, "clean modern SaaS" light theme.
+   One cohesive look across both applications (Estimator + Market Analysis).
+
+   Two token sets live here on purpose:
+   1. shadcn semantic tokens (--background, --card, --primary, --muted-foreground …)
+      mapped to Tailwind utilities via @theme inline -> bg-card, text-muted-foreground.
+   2. Legacy aliases (--foreground, --primary, --accent, --border, --muted) kept so
+      existing chart/markup references (text-[var(--primary)]) keep working.
+   =========================================================================== */
 :root {
-  --background: #f8fafc;       /* slate-50  */
-  --surface: #ffffff;
-  --foreground: #0f172a;       /* slate-900 */
-  --muted: #64748b;            /* slate-500 */
-  --border: #e2e8f0;           /* slate-200 */
-  --primary: #4f46e5;          /* indigo-600 */
-  --primary-hover: #4338ca;    /* indigo-700 */
+  --radius: 0.65rem;
+
+  /* Surfaces & text — warm paper */
+  --background: #faf8f3;          /* warm paper */
+  --foreground: #1a2420;          /* warm near-black ink */
+  --card: #ffffff;
+  --card-foreground: #1a2420;
+  --popover: #ffffff;
+  --popover-foreground: #1a2420;
+
+  /* Brand — emerald + teal */
+  --primary: #0f7a5a;             /* emerald */
+  --primary-hover: #0b5e45;       /* deep emerald */
   --primary-foreground: #ffffff;
-  --accent: #0ea5e9;           /* sky-500 */
-  --success: #16a34a;
-  --danger: #dc2626;
-  --ring: #6366f1;
+
+  /* Neutrals */
+  --secondary: #f3f1ea;           /* warm neutral surface */
+  --secondary-foreground: #1a2420;
+  --muted: #5b6b63;               /* warm slate-green (legacy text alias) */
+  --muted-foreground: #5b6b63;
+  --accent: #0ea5a0;              /* teal — gradient partner + chart accent */
+  --accent-soft: #e7f5ef;         /* mint — active nav / soft chips */
+  --accent-foreground: #1a2420;
+
+  /* Status */
+  --success: #0f7a5a;
+  --success-foreground: #ffffff;
+  --warning: #d97706;             /* amber */
+  --destructive: #c2410c;         /* warm terracotta-red */
+  --danger: #c2410c;              /* legacy alias */
+  --destructive-foreground: #ffffff;
+
+  /* Lines & focus */
+  --border: #e7e3da;              /* hairline warm border */
+  --input: #e7e3da;
+  --ring: #0ea5a0;                /* teal focus ring */
+
+  /* Chart palette — emerald/teal lead */
+  --chart-1: #0f7a5a;
+  --chart-2: #0ea5a0;
+  --chart-3: #2563eb;
+  --chart-4: #d97706;
+  --chart-5: #7c3aed;
 }
 
+/* Map tokens to Tailwind v4 utilities (bg-card, text-muted-foreground, border-border, …) */
 @theme inline {
   --color-background: var(--background);
-  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
-  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-foreground: var(--accent-foreground);
   --color-success: var(--success);
-  --color-danger: var(--danger);
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --color-success-foreground: var(--success-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+* {
+  border-color: var(--border);
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(900px 380px at 88% -6%, rgb(14 165 160 / 0.08), transparent 60%),
+    radial-gradient(720px 320px at 2% 2%, rgb(15 122 90 / 0.06), transparent 55%),
+    var(--background);
+  background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 /* Accessible focus ring for keyboard users */
@@ -45,31 +118,57 @@ body {
   outline-offset: 2px;
 }
 
-/* Shared form-control styling used across both apps' inputs and selects */
+/* Subtle, professional scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* Shared form-control styling used across both apps' inputs and selects.
+   Restyled to match shadcn's input look so existing `.field` markup upgrades for free. */
 .field {
   width: 100%;
   min-width: 7rem;
-  border-radius: 0.5rem;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  padding: 0.5rem 0.75rem;
+  height: 2.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--input);
+  background: var(--card);
+  padding: 0 0.75rem;
   font-size: 0.875rem;
+  line-height: 1.25rem;
   color: var(--foreground);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.field::placeholder {
+  color: var(--muted-foreground);
 }
 .field:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 1px;
-  border-color: var(--primary);
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 35%, transparent);
+}
+
+/* Soft elevation helper for hero/cards */
+.shadow-card {
+  box-shadow:
+    0 1px 2px 0 rgb(26 36 32 / 0.04),
+    0 8px 24px -12px rgb(26 36 32 / 0.12);
+}
+.shadow-card-lg {
+  box-shadow:
+    0 2px 4px 0 rgb(26 36 32 / 0.05),
+    0 16px 40px -16px rgb(26 36 32 / 0.18);
 }
 
 /* Smooth page/state transitions */
 @media (prefers-reduced-motion: no-preference) {
   .fade-in {
-    animation: fadeIn 0.25s ease-out both;
+    animation: fadeIn 0.3s ease-out both;
   }
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(4px); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }

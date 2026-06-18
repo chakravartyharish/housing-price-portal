@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Home, Calculator, BarChart3 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const links = [
   { href: "/", label: "Portal", icon: Home, exact: true },
@@ -14,14 +15,17 @@ export function AppNav() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-white/80 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-border bg-[var(--background)]/70 backdrop-blur-md supports-[backdrop-filter]:bg-[var(--background)]/60">
       <nav
         aria-label="Primary"
-        className="mx-auto flex max-w-6xl items-center gap-1 px-4 py-3"
+        className="mx-auto flex h-16 max-w-6xl items-center gap-1 px-4"
       >
-        <Link href="/" className="mr-4 flex items-center gap-2 font-semibold">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-[var(--primary)] text-white">
-            H
+        <Link
+          href="/"
+          className="mr-5 flex items-center gap-2.5 font-semibold tracking-tight"
+        >
+          <span className="grid size-9 place-items-center rounded-lg bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-card">
+            <Home size={17} aria-hidden />
           </span>
           <span className="hidden sm:inline">Housing Portal</span>
         </Link>
@@ -34,11 +38,12 @@ export function AppNav() {
                 key={href}
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                className={cn(
+                  "inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                   active
-                    ? "bg-indigo-50 text-[var(--primary)]"
-                    : "text-slate-600 hover:bg-slate-100"
-                }`}
+                    ? "bg-[var(--accent-soft)] text-[var(--primary-hover)]"
+                    : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                )}
               >
                 <Icon size={16} aria-hidden />
                 <span className="hidden md:inline">{label}</span>

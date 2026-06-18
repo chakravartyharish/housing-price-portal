@@ -17,7 +17,14 @@ import { formatNumber, formatPrice } from "@/lib/format";
 import type { MarketStats } from "@/lib/types";
 import { Card, CardHeader } from "@/components/ui";
 
-const BAR_COLORS = ["#4f46e5", "#0ea5e9", "#16a34a", "#f59e0b", "#ef4444", "#8b5cf6"];
+const BAR_COLORS = [
+  "var(--chart-1)",
+  "var(--chart-2)",
+  "var(--chart-3)",
+  "var(--chart-4)",
+  "var(--chart-5)",
+  "var(--primary-hover)",
+];
 
 /**
  * The dashboard's visual layer: a price-distribution histogram and a
@@ -46,10 +53,18 @@ export function DashboardCharts({ stats }: { stats: MarketStats }) {
         <div className="h-64 px-2 py-4">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={histogram} margin={{ left: 8, right: 16 }}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} />
-              <XAxis dataKey="name" fontSize={11} interval={0} angle={-15} dy={8} height={48} />
-              <YAxis allowDecimals={false} fontSize={12} />
-              <Tooltip formatter={(v) => [formatNumber(Number(v)), "Properties"]} />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
+              <XAxis dataKey="name" fontSize={11} interval={0} angle={-15} dy={8} height={48} stroke="var(--muted-foreground)" tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} />
+              <YAxis allowDecimals={false} fontSize={12} stroke="var(--muted-foreground)" tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} />
+              <Tooltip
+                formatter={(v) => [formatNumber(Number(v)), "Properties"]}
+                contentStyle={{
+                  background: "var(--card)",
+                  border: "1px solid var(--border)",
+                  borderRadius: "0.65rem",
+                  fontSize: "12px",
+                }}
+              />
               <Bar dataKey="count" radius={[4, 4, 0, 0]}>
                 {histogram.map((_, i) => (
                   <Cell key={i} fill={BAR_COLORS[i % BAR_COLORS.length]} />
@@ -68,14 +83,24 @@ export function DashboardCharts({ stats }: { stats: MarketStats }) {
         <div className="h-64 px-2 py-4">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={segments} margin={{ left: 12, right: 16 }}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} />
-              <XAxis dataKey="name" fontSize={12} />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
+              <XAxis dataKey="name" fontSize={12} stroke="var(--muted-foreground)" tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} />
               <YAxis
                 fontSize={12}
                 tickFormatter={(v) => `$${(Number(v) / 1000).toFixed(0)}k`}
+                stroke="var(--muted-foreground)"
+                tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
               />
-              <Tooltip formatter={(v) => formatPrice(Number(v))} />
-              <Bar dataKey="avgPrice" name="Avg price" radius={[4, 4, 0, 0]} fill="#4f46e5" />
+              <Tooltip
+                formatter={(v) => formatPrice(Number(v))}
+                contentStyle={{
+                  background: "var(--card)",
+                  border: "1px solid var(--border)",
+                  borderRadius: "0.65rem",
+                  fontSize: "12px",
+                }}
+              />
+              <Bar dataKey="avgPrice" name="Avg price" radius={[4, 4, 0, 0]} fill="var(--chart-1)" />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -89,16 +114,24 @@ export function DashboardCharts({ stats }: { stats: MarketStats }) {
         <div className="h-64 px-2 py-4">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={segments} margin={{ left: 12, right: 16 }}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" fontSize={12} />
-              <YAxis fontSize={12} tickFormatter={(v) => `$${Number(v).toFixed(0)}`} />
-              <Tooltip formatter={(v) => [formatPrice(Number(v)), "Price / sq ft"]} />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+              <XAxis dataKey="name" fontSize={12} stroke="var(--muted-foreground)" tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} />
+              <YAxis fontSize={12} tickFormatter={(v) => `$${Number(v).toFixed(0)}`} stroke="var(--muted-foreground)" tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} />
+              <Tooltip
+                formatter={(v) => [formatPrice(Number(v)), "Price / sq ft"]}
+                contentStyle={{
+                  background: "var(--card)",
+                  border: "1px solid var(--border)",
+                  borderRadius: "0.65rem",
+                  fontSize: "12px",
+                }}
+              />
               <Legend />
               <Line
                 type="monotone"
                 dataKey="avgPricePerSqft"
                 name="Avg price / sq ft"
-                stroke="#0ea5e9"
+                stroke="var(--chart-2)"
                 strokeWidth={2}
                 dot={{ r: 4 }}
               />

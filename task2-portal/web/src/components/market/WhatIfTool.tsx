@@ -129,9 +129,9 @@ export function WhatIfTool() {
         {result && (
           <>
             <Card className="overflow-hidden">
-              <div className="bg-gradient-to-r from-indigo-600 to-sky-500 px-6 py-8 text-white">
+              <div className="bg-gradient-to-r from-[var(--primary)] to-[var(--accent)] px-6 py-8 text-white">
                 <p className="text-sm font-medium opacity-90">Predicted price</p>
-                <p className="mt-1 text-4xl font-bold tracking-tight">
+                <p className="mt-1 font-serif text-4xl font-bold tracking-tight">
                   {formatPrice(result.predictedPrice)}
                 </p>
                 <p className="mt-2 flex items-center gap-1 text-sm opacity-90">
@@ -163,16 +163,26 @@ export function WhatIfTool() {
               <div className="h-56 px-2 py-4">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={chartData} margin={{ left: 12, right: 16 }}>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                    <XAxis dataKey="name" fontSize={12} />
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
+                    <XAxis dataKey="name" fontSize={12} stroke="var(--muted-foreground)" tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} />
                     <YAxis
                       fontSize={12}
                       tickFormatter={(v) => `$${(Number(v) / 1000).toFixed(0)}k`}
+                      stroke="var(--muted-foreground)"
+                      tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
                     />
-                    <Tooltip formatter={(v) => formatPrice(Number(v))} />
+                    <Tooltip
+                      formatter={(v) => formatPrice(Number(v))}
+                      contentStyle={{
+                        background: "var(--card)",
+                        border: "1px solid var(--border)",
+                        borderRadius: "0.65rem",
+                        fontSize: "12px",
+                      }}
+                    />
                     <Bar dataKey="value" radius={[4, 4, 0, 0]}>
-                      <Cell fill="#4f46e5" />
-                      <Cell fill="#94a3b8" />
+                      <Cell fill="var(--chart-1)" />
+                      <Cell fill="var(--muted-foreground)" />
                     </Bar>
                   </BarChart>
                 </ResponsiveContainer>

@@ -87,7 +87,7 @@ export default function HistoryPage() {
                   <td className="px-4 py-2 text-right">
                     <button
                       onClick={() => removeEstimate(r.id)}
-                      className="text-slate-400 hover:text-red-600"
+                      className="text-muted-foreground hover:text-red-600"
                       aria-label="Remove estimate"
                     >
                       <Trash2 size={16} />

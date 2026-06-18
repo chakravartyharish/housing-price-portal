@@ -1,7 +1,19 @@
 import { APP2_SERVER_URL } from "@/lib/api";
 import { formatNumber, formatPrice } from "@/lib/format";
 import type { MarketStats } from "@/lib/types";
-import { Alert, Card, CardHeader, StatCard } from "@/components/ui";
+import {
+  Alert,
+  Card,
+  CardHeader,
+  StatCard,
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "@/components/ui";
+import { Building2, DollarSign, ArrowUpDown, Ruler } from "lucide-react";
 import { DashboardCharts } from "@/components/market/DashboardCharts";
 
 // Render per-request (not at build time) so the dashboard always reflects the
@@ -45,21 +57,25 @@ export default async function MarketDashboardPage() {
           label="Properties"
           value={formatNumber(stats.totalProperties)}
           hint="in the dataset"
+          icon={<Building2 size={18} aria-hidden />}
         />
         <StatCard
           label="Average price"
           value={formatPrice(priceStats.mean)}
           hint={`median ${formatPrice(priceStats.median)}`}
+          icon={<DollarSign size={18} aria-hidden />}
         />
         <StatCard
           label="Price range"
           value={`${formatPrice(priceStats.min)} – ${formatPrice(priceStats.max)}`}
           hint="lowest to highest"
+          icon={<ArrowUpDown size={18} aria-hidden />}
         />
         <StatCard
           label="Avg price / sq ft"
           value={formatPrice(stats.avgPricePerSqft)}
           hint={`avg size ${formatNumber(Math.round(sqftStats.mean))} sq ft`}
+          icon={<Ruler size={18} aria-hidden />}
         />
       </div>
 
@@ -71,35 +87,33 @@ export default async function MarketDashboardPage() {
           title="Feature summary"
           subtitle="Descriptive statistics across the market"
         />
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-[var(--border)] text-left text-[var(--muted)]">
-                <th scope="col" className="px-5 py-2 font-medium">Feature</th>
-                <th scope="col" className="px-5 py-2 text-right font-medium">Min</th>
-                <th scope="col" className="px-5 py-2 text-right font-medium">Mean</th>
-                <th scope="col" className="px-5 py-2 text-right font-medium">Median</th>
-                <th scope="col" className="px-5 py-2 text-right font-medium">Max</th>
-              </tr>
-            </thead>
-            <tbody>
-              {stats.featureSummaries.map((s) => (
-                <tr key={s.name} className="border-b border-[var(--border)] last:border-0">
-                  <th scope="row" className="px-5 py-2 text-left font-normal">
-                    {prettyFeature(s.name)}
-                  </th>
-                  <td className="px-5 py-2 text-right tabular-nums">{formatNumber(s.min)}</td>
-                  <td className="px-5 py-2 text-right tabular-nums">{formatNumber(round1(s.mean))}</td>
-                  <td className="px-5 py-2 text-right tabular-nums">{formatNumber(round1(s.median))}</td>
-                  <td className="px-5 py-2 text-right tabular-nums">{formatNumber(s.max)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <Table>
+          <TableHeader>
+            <TableRow className="hover:bg-transparent">
+              <TableHead>Feature</TableHead>
+              <TableHead className="text-right">Min</TableHead>
+              <TableHead className="text-right">Mean</TableHead>
+              <TableHead className="text-right">Median</TableHead>
+              <TableHead className="text-right">Max</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {stats.featureSummaries.map((s) => (
+              <TableRow key={s.name}>
+                <TableCell className="font-medium text-foreground">
+                  {prettyFeature(s.name)}
+                </TableCell>
+                <TableCell className="text-right">{formatNumber(s.min)}</TableCell>
+                <TableCell className="text-right">{formatNumber(round1(s.mean))}</TableCell>
+                <TableCell className="text-right">{formatNumber(round1(s.median))}</TableCell>
+                <TableCell className="text-right">{formatNumber(s.max)}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
       </Card>
 
-      <p className="text-xs text-[var(--muted)]">
+      <p className="text-xs text-muted-foreground">
         Generated {new Date(stats.generatedAt).toLocaleString()} · served from the
         Spring Boot cache
       </p>

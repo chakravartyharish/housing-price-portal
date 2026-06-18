@@ -36,9 +36,9 @@ export function ResultPanel({
   return (
     <div className="space-y-6">
       <Card className="overflow-hidden">
-        <div className="bg-gradient-to-r from-indigo-600 to-sky-500 px-6 py-8 text-white">
+        <div className="bg-gradient-to-r from-primary to-accent px-6 py-8 text-white">
           <p className="text-sm font-medium opacity-90">Estimated price</p>
-          <p className="mt-1 text-4xl font-bold tracking-tight">
+          <p className="mt-1 font-serif text-4xl font-bold tracking-tight">
             {formatPrice(price)}
           </p>
         </div>
@@ -91,7 +91,7 @@ export function ResultPanel({
               />
               <Bar dataKey="normalized" radius={[0, 4, 4, 0]}>
                 {chartData.map((_, i) => (
-                  <Cell key={i} fill={i % 2 ? "#0ea5e9" : "#4f46e5"} />
+                  <Cell key={i} fill={i % 2 ? "var(--chart-2)" : "var(--chart-1)"} />
                 ))}
               </Bar>
             </BarChart>
